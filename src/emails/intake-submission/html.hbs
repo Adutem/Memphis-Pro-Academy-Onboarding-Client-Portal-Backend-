@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New client intake</title>
+  </head>
+  <body style="margin:0;padding:24px;background:#f4f4f7;font-family:Inter,Segoe UI,Arial,sans-serif;color:#1f2937;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;">
+      <tr>
+        <td style="padding:24px 32px;background:#0f2a4a;color:#ffffff;">
+          <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:0.8;">Memphis Pro Academy</div>
+          <h1 style="margin:8px 0 0;font-size:22px;">New client intake: {{fullName}}</h1>
+          <div style="margin-top:6px;font-size:13px;opacity:0.8;">Submitted {{submittedAt}}</div>
+        </td>
+      </tr>
+
+      <tr>
+        <td style="padding:24px 32px 8px;">
+          <h2 style="margin:0 0 12px;font-size:15px;text-transform:uppercase;letter-spacing:1px;color:#0f2a4a;">Client details</h2>
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="font-size:14px;line-height:1.6;">
+            <tr><td style="padding:4px 0;width:160px;color:#6b7280;">First name</td><td><strong>{{firstName}}</strong></td></tr>
+            <tr><td style="padding:4px 0;color:#6b7280;">Last name</td><td><strong>{{lastName}}</strong></td></tr>
+            <tr><td style="padding:4px 0;color:#6b7280;">Email</td><td><strong>{{email}}</strong></td></tr>
+            <tr><td style="padding:4px 0;color:#6b7280;">Phone</td><td><strong>{{phone}}</strong></td></tr>
+            <tr><td style="padding:4px 0;color:#6b7280;">Address</td><td><strong>{{address}}</strong></td></tr>
+            <tr><td style="padding:4px 0;color:#6b7280;">City</td><td><strong>{{city}}</strong></td></tr>
+            <tr><td style="padding:4px 0;color:#6b7280;">State</td><td><strong>{{state}}</strong></td></tr>
+            <tr><td style="padding:4px 0;color:#6b7280;">Postal code</td><td><strong>{{postalCode}}</strong></td></tr>
+            <tr><td style="padding:4px 0;color:#6b7280;">Country</td><td><strong>{{country}}</strong></td></tr>
+            <tr><td style="padding:4px 0;color:#6b7280;">Interested in</td><td><strong>{{interests}}</strong></td></tr>
+            <tr><td style="padding:4px 0;color:#6b7280;">Referred by</td><td><strong>{{referredBy}}</strong></td></tr>
+          </table>
+        </td>
+      </tr>
+
+      <tr>
+        <td style="padding:16px 32px 8px;">
+          <h2 style="margin:0 0 12px;font-size:15px;text-transform:uppercase;letter-spacing:1px;color:#b91c1c;">Sensitive: credit monitoring and SSN</h2>
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="font-size:14px;line-height:1.6;background:#fef2f2;border-radius:12px;">
+            <tr><td style="padding:12px 16px 4px;width:160px;color:#6b7280;">Service</td><td style="padding:12px 16px 4px;"><strong>{{creditMonitoringService}}</strong></td></tr>
+            <tr><td style="padding:4px 16px;color:#6b7280;">Username</td><td style="padding:4px 16px;"><strong>{{creditMonitoringUsername}}</strong></td></tr>
+            <tr><td style="padding:4px 16px;color:#6b7280;">Password</td><td style="padding:4px 16px;"><strong>{{creditMonitoringPassword}}</strong></td></tr>
+            <tr><td style="padding:4px 16px 12px;color:#6b7280;">SSN</td><td style="padding:4px 16px 12px;"><strong>{{ssn}}</strong></td></tr>
+          </table>
+        </td>
+      </tr>
+
+      <tr>
+        <td style="padding:16px 32px 24px;">
+          <h2 style="margin:0 0 12px;font-size:15px;text-transform:uppercase;letter-spacing:1px;color:#0f2a4a;">Attached documents</h2>
+          <ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.8;">
+            {{#each attachmentGroups}}
+              <li>{{label}}: {{count}} file(s)</li>
+            {{/each}}
+          </ul>
+        </td>
+      </tr>
+
+      <tr>
+        <td style="padding:16px 32px;border-top:1px solid #f0f0f3;font-size:12px;color:#9ca3af;">
+          Reply to this email to reach the client directly. Delete it once the file is processed.<br />&copy; {{year}} Memphis Pro Academy
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

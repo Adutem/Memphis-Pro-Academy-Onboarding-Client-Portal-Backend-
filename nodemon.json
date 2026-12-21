@@ -1,0 +1,6 @@
+{
+  "watch": ["src"],
+  "ext": "ts,hbs,json",
+  "exec": "ts-node src/main.ts",
+  "env": { "NODE_ENV": "development" }
+}
