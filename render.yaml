@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: memphis-pro-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: yarn install --production=false && yarn build
+    startCommand: yarn start:prod
+    healthCheckPath: /api/v1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MAIL_SMTP_HOST
+        value: smtp.gmail.com
+      - key: MAIL_SMTP_PORT
+        value: "465"
+      - key: MAIL_SMTP_USER
+        sync: false
+      - key: MAIL_SMTP_PASSWORD
+        sync: false
+      - key: MAIL_SENDER
+        sync: false
+      - key: INTAKE_RECIPIENTS
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

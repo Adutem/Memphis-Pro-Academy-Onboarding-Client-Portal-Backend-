@@ -1,5 +1,6 @@
 import { NextFunction, Request, Response } from "express";
-import { INTAKE_FILE_FIELDS, IntakeFileField, MAX_TOTAL_UPLOAD_BYTES } from "@/constants";
+import { config } from "@/config";
+import { INTAKE_FILE_FIELDS, IntakeFileField } from "@/constants";
 import { throwBadRequestError, throwPayloadTooLargeError } from "@/helpers";
 
 /** Every document field needs at least one file, and the email must stay under the mailbox size limit. */
@@ -13,9 +14,10 @@ export const validateIntakeFiles = (req: Request, _res: Response, next: NextFunc
     totalBytes += uploaded.reduce((sum, file) => sum + file.size, 0);
   }
 
-  if (totalBytes > MAX_TOTAL_UPLOAD_BYTES) {
+  const maxTotalMb = config.intake.maxTotalUploadMb;
+  if (totalBytes > maxTotalMb * 1024 * 1024) {
     throwPayloadTooLargeError(
-      `Your files are too large. Keep the total under ${MAX_TOTAL_UPLOAD_BYTES / 1024 / 1024} MB.`,
+      `Your files are too large. Keep the total under ${maxTotalMb} MB.`,
     );
   }
 

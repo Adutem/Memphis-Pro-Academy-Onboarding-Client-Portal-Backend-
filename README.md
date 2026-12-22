@@ -18,3 +18,28 @@ Without `MAIL_SMTP_HOST` the email is built but not delivered (handy locally). F
 ## Sensitive data
 
 Submissions contain SSNs, credit monitoring logins and ID photos. Request bodies are never logged. Use a dedicated inbox with 2FA and delete messages once processed.
+
+## Deploy on Render
+
+`render.yaml` is a Blueprint (New + > Blueprint), or create a Web Service by hand with Root Directory `backend` and:
+
+- Build command: `yarn install --production=false && yarn build` (Render sets `NODE_ENV=production`, which would otherwise skip the TypeScript dev dependencies)
+- Start command: `yarn start:prod`
+- Health check path: `/api/v1`
+
+Environment variables:
+
+| Variable | Value |
+| --- | --- |
+| `NODE_ENV` | `production` |
+| `MAIL_SMTP_HOST` | `smtp.gmail.com` |
+| `MAIL_SMTP_PORT` | `465` |
+| `MAIL_SMTP_USER` | the sending Gmail address |
+| `MAIL_SMTP_PASSWORD` | a Gmail App Password |
+| `MAIL_SENDER` | `Memphis Pro Academy Intake <that-gmail-address>` |
+| `INTAKE_RECIPIENTS` | comma separated inboxes that receive submissions |
+| `CORS_ORIGINS` | deployed frontend origin(s), no trailing slash |
+
+`PORT` is provided by Render. Point the frontend's `VITE_API_URL` at `https://<service>.onrender.com/api/v1`.
+
+Note: free Render web services spin down when idle (the first request after a pause is slow) and block outbound SMTP ports, so Gmail SMTP needs a paid instance, or an email API over HTTPS instead.
