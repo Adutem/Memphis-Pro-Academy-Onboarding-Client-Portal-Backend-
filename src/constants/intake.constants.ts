@@ -1,5 +1,5 @@
 /** Services a client can ask about. Must match the frontend options. */
-export const INTAKE_INTERESTS = ["House", "Funding", "Credit Rebuilt"] as const;
+export const INTAKE_INTERESTS = ["House", "Funding", "Credit Rebuilt", "Car"] as const;
 
 export const INTAKE_FILE_MIME_TYPES = ["image/png", "image/jpeg", "application/pdf"] as const;
 
