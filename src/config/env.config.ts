@@ -31,7 +31,7 @@ export const config = {
   },
   intake: {
     recipients: list(process.env.INTAKE_RECIPIENTS),
-    // Keep under the mailbox attachment limit (Gmail: 25 MB per email)
+    // Keep under the mailbox attachment limit (Gmail: 25 MB per email); use 4 on Vercel (4.5 MB request limit)
     maxTotalUploadMb: Number.parseFloat(process.env.MAX_TOTAL_UPLOAD_MB!) || 20,
   },
 };

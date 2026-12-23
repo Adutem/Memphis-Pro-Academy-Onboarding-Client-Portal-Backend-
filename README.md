@@ -43,3 +43,13 @@ Environment variables:
 `PORT` is provided by Render. Point the frontend's `VITE_API_URL` at `https://<service>.onrender.com/api/v1`.
 
 Note: free Render web services spin down when idle (the first request after a pause is slow) and block outbound SMTP ports, so Gmail SMTP needs a paid instance, or an email API over HTTPS instead.
+
+## Deploy on Vercel
+
+`vercel.json` + `api/index.js` run the Express app (built to `dist/`) as one serverless function. Import the repo in Vercel (framework preset: Other) and set the same variables as on Render, except `NODE_ENV` (Vercel sets it), plus:
+
+| Variable | Value |
+| --- | --- |
+| `MAX_TOTAL_UPLOAD_MB` | `4` |
+
+Vercel rejects request bodies over 4.5 MB, so large document photos will not fit. Use Render (or any long-running host) if clients upload big files. Point the frontend's `VITE_API_URL` at `https://<project>.vercel.app/api/v1`.
