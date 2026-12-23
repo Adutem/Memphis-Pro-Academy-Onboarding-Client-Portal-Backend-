@@ -1,10 +1,12 @@
 import { createLogger, format, transports } from "winston";
-import chalk from "chalk";
+
+// ANSI colors, written by hand: chalk 6 is ESM-only and cannot be require()d on older Node runtimes (Vercel)
+const COLORS = { red: 31, green: 32, yellow: 33, cyan: 36 } as const;
+const paint = (color: keyof typeof COLORS, text: string) => `\u001b[${COLORS[color]}m${text}\u001b[39m`;
 
 const colorize = format.printf(({ level, message, timestamp }) => {
-  const color =
-    level === "error" ? "red" : level === "warn" ? "yellow" : level === "info" ? "green" : "cyan";
-  return `${timestamp} [${chalk[color](level)}]: ${chalk[color](String(message))}`;
+  const color = level === "error" ? "red" : level === "warn" ? "yellow" : level === "info" ? "green" : "cyan";
+  return `${timestamp} [${paint(color, level)}]: ${paint(color, String(message))}`;
 });
 
 const logger = createLogger({
