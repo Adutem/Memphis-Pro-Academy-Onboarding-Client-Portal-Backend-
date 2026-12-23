@@ -1,11 +1,12 @@
 import "reflect-metadata";
-import "module-alias/register";
-import { addAliases } from "module-alias";
-// app.ts sits at the root of both src/ (ts-node) and dist/ (build), so __dirname is the right base in each.
-// Only ts-node needs this: the build rewrites "@/" imports to relative paths (tsc-alias).
-addAliases({
-  "@": __dirname,
-});
+
+// Only ts-node (running src/*.ts) needs the "@/" alias at runtime. The build rewrites "@/" imports to relative
+// paths (tsc-alias), so the compiled code must not load module-alias: it looks for a package.json at startup,
+// which serverless bundles (Vercel) do not include.
+if (__filename.endsWith(".ts")) {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  require("module-alias").addAliases({ "@": __dirname });
+}
 
 import cors from "cors";
 import express from "express";
