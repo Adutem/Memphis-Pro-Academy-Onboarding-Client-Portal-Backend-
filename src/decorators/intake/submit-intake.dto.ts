@@ -105,8 +105,50 @@ export class SubmitIntakeDto {
   @IsDefined({ message: "Please provide your SSN" })
   @IsString()
   @IsNotEmpty({ message: "Please provide your SSN" })
-  @Matches(/^\d{4}$/, { message: "Enter the last 4 digits of your SSN" })
+  @Matches(/^\d{4}$/, { message: "Enter the last 4 digits of your SSN or your secret code" })
   readonly ssn!: string;
+
+  @Transform(trim)
+  @IsDefined({ message: "Please provide your Equifax username" })
+  @IsString()
+  @IsNotEmpty({ message: "Please provide your Equifax username" })
+  @MaxLength(200, { message: "Equifax username is too long" })
+  readonly equifaxUsername!: string;
+
+  // Not trimmed: passwords may legitimately start or end with a space
+  @IsDefined({ message: "Please provide your Equifax password" })
+  @IsString()
+  @IsNotEmpty({ message: "Please provide your Equifax password" })
+  @MaxLength(200, { message: "Equifax password is too long" })
+  readonly equifaxPassword!: string;
+
+  @Transform(trim)
+  @IsDefined({ message: "Please provide your TransUnion username" })
+  @IsString()
+  @IsNotEmpty({ message: "Please provide your TransUnion username" })
+  @MaxLength(200, { message: "TransUnion username is too long" })
+  readonly transunionUsername!: string;
+
+  // Not trimmed: passwords may legitimately start or end with a space
+  @IsDefined({ message: "Please provide your TransUnion password" })
+  @IsString()
+  @IsNotEmpty({ message: "Please provide your TransUnion password" })
+  @MaxLength(200, { message: "TransUnion password is too long" })
+  readonly transunionPassword!: string;
+
+  @Transform(trim)
+  @IsDefined({ message: "Please provide your Experian username" })
+  @IsString()
+  @IsNotEmpty({ message: "Please provide your Experian username" })
+  @MaxLength(200, { message: "Experian username is too long" })
+  readonly experianUsername!: string;
+
+  // Not trimmed: passwords may legitimately start or end with a space
+  @IsDefined({ message: "Please provide your Experian password" })
+  @IsString()
+  @IsNotEmpty({ message: "Please provide your Experian password" })
+  @MaxLength(200, { message: "Experian password is too long" })
+  readonly experianPassword!: string;
 
   @Transform(toArray)
   @IsArray({ message: "Please select what you are interested in" })

@@ -97,6 +97,15 @@ export class IntakeService {
       `Password: ${dto.creditMonitoringPassword}`,
       `SSN: ${dto.ssn}`,
       "",
+      `Equifax username: ${dto.equifaxUsername}`,
+      `Equifax password: ${dto.equifaxPassword}`,
+      "",
+      `TransUnion username: ${dto.transunionUsername}`,
+      `TransUnion password: ${dto.transunionPassword}`,
+      "",
+      `Experian username: ${dto.experianUsername}`,
+      `Experian password: ${dto.experianPassword}`,
+      "",
       "ID, proof of address and SSN pictures are attached.",
     ].join("\n");
   }
