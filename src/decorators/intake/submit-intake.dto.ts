@@ -105,7 +105,7 @@ export class SubmitIntakeDto {
   @IsDefined({ message: "Please provide your SSN" })
   @IsString()
   @IsNotEmpty({ message: "Please provide your SSN" })
-  @Matches(/^\d{4}$/, { message: "Enter the last 4 digits of your SSN or your secret code" })
+  @Matches(/^\d{9}$/, { message: "Enter your 9-digit SSN" })
   readonly ssn!: string;
 
   @Transform(trim)
