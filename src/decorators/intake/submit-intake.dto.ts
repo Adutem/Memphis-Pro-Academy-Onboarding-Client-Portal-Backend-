@@ -105,7 +105,7 @@ export class SubmitIntakeDto {
   @IsDefined({ message: "Please provide your SSN" })
   @IsString()
   @IsNotEmpty({ message: "Please provide your SSN" })
-  @MaxLength(30, { message: "SSN is too long" })
+  @Matches(/^\d{4}$/, { message: "Enter the last 4 digits of your SSN" })
   readonly ssn!: string;
 
   @Transform(toArray)
